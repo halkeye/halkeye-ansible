@@ -91,7 +91,6 @@
       - goreleaser
       - gron
       - helm
-      - helmfile
       - kubectx
       - kustomize
       # - lm_sensors

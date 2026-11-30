@@ -46,3 +46,5 @@ https://www.reddit.com/r/neovim/comments/13j14li/use_both_ansible_lsp_and_yaml_l
 
 
 why no jq
+
+flatpak override --user --filesystem=~/.local/share/flatpak/runtime/io.dbeaver.DBeaverCommunity.Client.mariadb io.dbeaver.DBeaverCommunity
