@@ -278,22 +278,61 @@ git_install_from_source_force_update: true
 ghr_install_dir: "{{ env_home }}/.local/bin"
 
 krew_install_plugins:
-  - ctx
   - capture
+  - cert-manager
+  - cilium
+  - cilium-policy-gen
+  - cleaner
+  - clog
+  - cnpg
+  - community-images
+  - correlate
+  - cost
+  - cost-scan
+  - costwatch
+  - crd-sample
+  - cs
+  - ctr
+  - ctx
+  - edit-secret
+  - exec-cronjob
   - explore
+  - finalizer-doctor
+  - finalizers
+  - flame
+  - gadget
   - get-all
+  - glance
+  - gopass
+  - graph
+  - grep
+  - health
+  - inspect
   - klock
   - kor
   - krew
   - modify-secret
+  - node-admin
+  - node-df
+  - node-logs
+  - node-resource
+  - node-shell
+  - operator
+  - outdated
   - portal
   - pv-mounter
+  - rsync
   - secretdata
+  - spy2
+  - status
   - tail
   - tap
   - view-cert
   - view-secret
-  - whoami
+  - whoami-enhanced
+  - why-pending
+  - why-pending
+  - zombie
 
 nf_enabled: false
 nerdfonts_release: v3.4.0
