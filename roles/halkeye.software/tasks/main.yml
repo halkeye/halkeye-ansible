@@ -254,10 +254,11 @@
 #       - https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak
 #       - com.hypixel.HytaleLauncher
 #
-- name: Install desktop ubuntu packages
-  become: true
-  when: (install_desktop_packages|default(false)) == true and ansible_facts["os_family"] == "Debian"
-  ansible.builtin.apt:
-    name: "solaar"
-    update_cache: yes
-    state: present
+
+# - name: Install desktop ubuntu packages
+#   become: true
+#   when: (install_desktop_packages|default(false)) == true and ansible_facts["os_family"] == "Debian"
+#   ansible.builtin.apt:
+#     name: "solaar"
+#     update_cache: yes
+#     state: present
