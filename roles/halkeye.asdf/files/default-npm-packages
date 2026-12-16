@@ -4,4 +4,4 @@ neovim
 serve
 pnpm
 bash-language-server
-@devcontainers/cli
+@mermaid-js/mermaid-cli
