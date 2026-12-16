@@ -29,6 +29,29 @@ require("lazy").setup({
 			},
 		},
 	},
+	{
+		"folke/snacks.nvim",
+		priority = 1000,
+		lazy = false,
+		---@type snacks.Config
+		opts = {
+			-- your configuration comes here
+			-- or leave it empty to use the default settings
+			-- refer to the configuration section below
+			bigfile = { enabled = true },
+			dashboard = { enabled = false },
+			explorer = { enabled = true },
+			indent = { enabled = false },
+			input = { enabled = true },
+			picker = { enabled = true },
+			notifier = { enabled = true },
+			quickfile = { enabled = true },
+			scope = { enabled = true },
+			scroll = { enabled = true },
+			statuscolumn = { enabled = true },
+			words = { enabled = true },
+		},
+	},
 	"NMAC427/guess-indent.nvim", -- Detect tabstop and shiftwidth automatically
 	"nvim-lua/plenary.nvim",
 	"nvim-tree/nvim-web-devicons",
@@ -773,11 +796,6 @@ require("lazy").setup({
 	},
 	{
 		"Bekaboo/dropbar.nvim",
-		-- optional, but required for fuzzy finder support
-		dependencies = {
-			"nvim-telescope/telescope-fzf-native.nvim",
-			build = "make",
-		},
 		config = function()
 			local dropbar_api = require("dropbar.api")
 			vim.keymap.set("n", "<Leader>;", dropbar_api.pick, { desc = "Pick symbols in winbar" })
@@ -819,13 +837,6 @@ require("lazy").setup({
 			})
 		end,
 		keys = {
-			{
-				"<c-P>",
-				function()
-					require("fzf-lua").global()
-				end,
-				desc = "Files",
-			},
 			{
 				"<Leader>rr",
 				function()
