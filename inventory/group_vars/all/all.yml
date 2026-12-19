@@ -154,8 +154,10 @@ global_authorized_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL22alHh1H0AroZW475rqtZY+5NIUZGgWQAycV1/3aia halkeye@wasp
   # work
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhxxf5E9L0lA4WGfG/OcXQjBptQD9qNAvqyMq5Tfg5X gmogan@DO-PF61W10B"
-  # phone
-  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEk7+17RThgoL9YkUoZisNub1Zk5XQt26YhUeMYYRL8i phone"
+  # phone-termux
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILhx2Qun7HEK0YD4UeuETVfdugwXuPccAm2itXqfe77H halkeye@phone-termux"
+  # phone-haven
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIITtl6IRF9AIOiDB6Apl+Cq96+jLfXD7VeUIVM/STibp halkeye@phone-haven"
 git_ignore:
   - "*~"
   - "# temporary files which can be created if a process still has a handle open of a deleted file"
