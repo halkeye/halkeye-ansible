@@ -158,7 +158,7 @@ require("lazy").setup({
 			local lint = require("lint")
 			if vim.fn.executable("go") == 1 then
 				local modpath = vim.fn.trim(vim.fn.system("go env GOMOD | xargs dirname"))
-				if vim.v.shell_error ~= 1 then
+				if vim.v.shell_error ~= 1 and vim.fn.filereadable(modpath .. "/revive.toml") == 1 then
 					lint.linters.revive.cmd = "go"
 					lint.linters.revive.args = {
 						"tool",
