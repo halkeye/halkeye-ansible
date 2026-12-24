@@ -98,7 +98,12 @@ require("lazy").setup({
 	},
 	{
 		"dense-analysis/ale",
-		config = {},
+		config = function()
+			local g = vim.g
+			g.ale_linters = {
+				proto = { "buf_lint" },
+			}
+		end,
 	},
 	{
 		"stevearc/conform.nvim",
