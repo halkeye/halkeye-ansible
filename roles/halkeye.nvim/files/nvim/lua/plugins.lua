@@ -268,6 +268,11 @@ require("lazy").setup({
 	{
 		"mason-org/mason-lspconfig.nvim",
 		opts = {
+			automatic_enable = {
+				exclude = {
+					"ts_ls",
+				},
+			},
 			ensure_installed = {
 				"bashls",
 				"cssls",
