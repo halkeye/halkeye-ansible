@@ -65,16 +65,6 @@ require("lazy").setup({
 		cmd = "Trouble",
 		keys = {
 			{
-				"<leader>xx",
-				"<cmd>Trouble diagnostics toggle<cr>",
-				desc = "Diagnostics (Trouble)",
-			},
-			{
-				"<leader>xX",
-				"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
-				desc = "Buffer Diagnostics (Trouble)",
-			},
-			{
 				"<leader>rr",
 				"<cmd>Trouble diagnostics toggle filter.severity=vim.diagnostic.severity.ERROR<cr>",
 				desc = "Buffer Diagnostics (Trouble)",
@@ -107,6 +97,10 @@ require("lazy").setup({
 		},
 	},
 	{
+		"dense-analysis/ale",
+		config = {},
+	},
+	{
 		"stevearc/conform.nvim",
 		event = { "BufWritePre" },
 		cmd = { "ConformInfo" },
@@ -131,12 +125,11 @@ require("lazy").setup({
 				html = { "djlint" },
 				sh = { "shfmt" },
 				go = { "gofmt", "goimports" },
-				-- Use a sub-list to run only the first available formatter
-				javascript = { "prettierd", "eslint" },
-				javascriptreact = { "prettierd", "eslint" },
-				tsserver = { "prettierd", "eslint" },
-				typescript = { "prettierd", "eslint" },
-				typescriptreact = { "prettierd", "eslint" },
+				javascript = { "oxfmt" },
+				javascriptreact = { "oxfmt" },
+				tsserver = { "oxfmt" },
+				typescript = { "oxfmt" },
+				typescriptreact = { "oxfmt" },
 			},
 			-- Set up format-on-save
 			format_on_save = { timeout_ms = 500, lsp_fallback = true },
@@ -181,19 +174,19 @@ require("lazy").setup({
 					"erb_lint",
 				},
 				javascript = {
-					"eslint",
+					"oxlint",
 				},
 				tsserver = {
-					"eslint",
+					"oxlint",
 				},
 				typescript = {
-					"eslint",
+					"oxlint",
 				},
 				javascriptreact = {
-					"eslint",
+					"oxlint",
 				},
 				typescriptreact = {
-					"eslint",
+					"oxlint",
 				},
 				["ghaction"] = {
 					"actionlint",
@@ -268,13 +261,18 @@ require("lazy").setup({
 		end,
 	},
 	{
+		"pmizio/typescript-tools.nvim",
+		dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
+		opts = {},
+	},
+	{
 		"mason-org/mason-lspconfig.nvim",
 		opts = {
 			ensure_installed = {
 				"bashls",
 				"cssls",
 				"dockerls",
-				"eslint",
+				"oxlint",
 				"gopls",
 				"jsonls",
 				"lua_ls",
@@ -283,8 +281,8 @@ require("lazy").setup({
 				"ruby_lsp",
 				"rust_analyzer",
 				"tailwindcss",
-				"ts_ls",
 				"typos_lsp",
+				"ts_ls",
 				"yamlls",
 			},
 		},
@@ -306,8 +304,7 @@ require("lazy").setup({
 					"stylua",
 					"goimports",
 					"golines",
-					"prettierd",
-					"eslint_d",
+					"oxfmt",
 					"erb-lint",
 					"erb-formatter",
 					"djlint",
@@ -338,7 +335,7 @@ require("lazy").setup({
 							basedpyright = { enabled = false },
 							pyright = { enabled = false },
 							pylsp = { enabled = false },
-							eslint = { enabled = false },
+							oxlint = { enabled = false },
 
 							-- Enable ty for type checking
 							ty = {
@@ -804,18 +801,9 @@ require("lazy").setup({
 		end,
 	},
 	{
-		"romus204/tree-sitter-manager.nvim",
-		dependencies = {}, -- tree-sitter CLI must be installed system-wide
-		config = function()
-			require("tree-sitter-manager").setup({
-				-- Default Options
-				-- ensure_installed = {}, -- list of parsers to install at the start of a neovim session. If set to "all", install all parsers.
-				-- border = nil, -- border style for the window (e.g. "rounded", "single"), if nil, use the default border style defined by 'vim.o.winborder'. See :h 'winborder' for more info.
-				auto_install = true, -- if enabled, install missing parsers when editing a new file
-				highlight = true, -- treesitter highlighting is enabled by default
-				-- languages = {}, -- override or add new parser sources
-			})
-		end,
+		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		build = ":TSUpdate",
 	},
 	{
 		"ibhagwan/fzf-lua",

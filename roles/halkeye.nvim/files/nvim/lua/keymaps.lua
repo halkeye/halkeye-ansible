@@ -75,5 +75,11 @@ vim.api.nvim_create_autocmd("CursorHold", {
 
 -- vim.keymap.set("n", "<c-P>", function() require("fzf-lua").global() end, { desc = "Files" })
 vim.keymap.set("n", "<c-P>", function()
-	Snacks.picker.pick("files")
+	require("snacks").picker.pick("files")
 end, { desc = "Files" })
+vim.keymap.set("n", "<leader>xX", function()
+	require("snacks").picker.diagnostics_buffer()
+end, { desc = "Buffer Diagnostics" })
+vim.keymap.set("n", "<leader>xx", function()
+	require("snacks").picker.diagnostics()
+end, { desc = "Diagnostics" })
