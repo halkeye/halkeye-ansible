@@ -158,6 +158,8 @@ global_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILhx2Qun7HEK0YD4UeuETVfdugwXuPccAm2itXqfe77H halkeye@phone-termux"
   # phone-haven
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIITtl6IRF9AIOiDB6Apl+Cq96+jLfXD7VeUIVM/STibp halkeye@phone-haven"
+  # halkeye@bitwarden
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJedwVO94SWxs3VEHoidPTipcjq2Pjx1bu7OVFstcosM halkeye@bitwarden"
 git_ignore:
   - "*~"
   - "# temporary files which can be created if a process still has a handle open of a deleted file"
