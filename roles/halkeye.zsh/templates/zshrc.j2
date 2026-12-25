@@ -363,6 +363,7 @@ ln -sf "$SSH_AUTH_SOCK" $HOME/.ssh/ssh_auth_sock
 fi
 {% endif %}
 # fi
+if [ -e "$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock" ]; then export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"; fi
 
 ## Setup all the paths stuff
 if [ -e "$HOME/bin" ]; then export PATH="$HOME/bin:$PATH"; fi
@@ -372,7 +373,10 @@ if [ -e "$HOME/.local/bin" ]; then export PATH="$HOME/.local/bin:$PATH"; fi
 if [ -e "$HOME/.yarn/bin" ]; then export PATH="$HOME/.yarn/bin:$PATH"; fi
 if [ -e "$HOME/.config/yarn/global/node_modules/.bin" ]; then export PATH="$HOME/.config/yarn/global/node_modules/.bin:$PATH"; fi
 if [ -e "/opt/google-cloud-sdk/bin" ]; then export PATH="/opt/google-cloud-sdk/bin:$PATH"; fi
-if [ -e "$GOPATH" ]; then export PATH="$GOPATH/bin:$PATH"; fi
+if [ -e "${GOPATH:-/path/that/does/not/exist}" ]; then export PATH="$GOPATH/bin:$PATH"; fi
+if [ -e "${KREW_ROOT:-$HOME/.krew}" ]; then export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"; fi
+if [ -e "$HOME/.dotnet/tools" ]; then export PATH="$PATH:$HOME/.dotnet/tools"; fi
+{% if windows_username is defined and windows_username|length -%}
 if [ -e "/mnt/c/Program Files/Microsoft VS Code/bin" ]; then export PATH="$PATH:/mnt/c/Program Files/Microsoft VS Code/bin"; fi
 if [ -e "/mnt/c/Program Files/Tailscale" ]; then export PATH="$PATH:/mnt/c/Program Files/Tailscale"; fi
 if [ -e "/mnt/c/Windows/System32/" ]; then export PATH="$PATH:/mnt/c/Windows/System32"; fi
@@ -381,9 +385,6 @@ if [ -e "/mnt/c/Program Files/RedHat/Podman/" ]; then
   export PATH="$PATH:/mnt/c/Program Files/RedHat/Podman/";
   alias podman=podman.exe
 fi
-if [ -e "${KREW_ROOT:-$HOME/.krew}" ]; then export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"; fi
-if [ -e "$HOME/.dotnet/tools" ]; then export PATH="$PATH:$HOME/.dotnet/tools"; fi
-{% if windows_username is defined and windows_username|length -%}
 if [ -e "/mnt/c/Users/{{ windows_username }}/AppData/Local/Microsoft/WindowsApps" ]; then export PATH="$PATH:/mnt/c/Users/{{ windows_username }}/AppData/Local/Microsoft/WindowsApps"; fi
 if [ -e "/mnt/c/Users/{{ windows_username }}/AppData/Roaming/Code/User/globalStorage/ms-vscode-remote.remote-containers" ]; then export PATH="$PATH:/mnt/c/Users/{{ windows_username }}/AppData/Roaming/Code/User/globalStorage/ms-vscode-remote.remote-containers"; fi
 {% endif -%}
