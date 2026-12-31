@@ -247,13 +247,15 @@
   with_items:
     - com.slack.Slack
 
-# - name: Hytale
-#   when: install_flatpak_desktop == true
-#   community.general.flatpak:
-#     name:
-#       - https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak
-#       - com.hypixel.HytaleLauncher
-#
+- name: Install home flatpak packages
+  when: (install_flatpak_home|default(false)) == true
+  community.general.flatpak:
+    method: user
+    from_url: "{{ item.url }}"
+    name: "{{ item.name }}"
+  with_items:
+    - { name: "io.github.psysonic.psysonic", url: "https://github.com/Psysonic/psysonic/releases/download/app-v1.57.0/psysonic.flatpakref" }
+    - { name: "com.hypixel.HytaleLauncher", url: "https://launcher.hytale.com/builds/release/linux/amd64/hytale-launcher-latest.flatpak" }
 
 # - name: Install desktop ubuntu packages
 #   become: true
